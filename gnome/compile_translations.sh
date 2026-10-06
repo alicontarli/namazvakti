@@ -1,5 +1,8 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -e
+
+CDW="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$CDW"
 
 PO_DIR="po"
 LOCALE_DIR="locale"

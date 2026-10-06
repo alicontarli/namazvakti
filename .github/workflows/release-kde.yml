@@ -1,0 +1,45 @@
+name: Release KDE Applet
+
+on:
+  push:
+    tags:
+      - 'kde-v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build & Publish KDE Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get install -y librsvg2-bin
+
+      - name: Extract version
+        id: vars
+        run: |
+          TAG="${GITHUB_REF#refs/tags/}"
+          VERSION="${TAG#kde-v}"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Build KDE package
+        run: |
+          VERSION="${{ steps.vars.outputs.version }}" ./kde/scripts/package.sh
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Namaz Vakti KDE v${{ steps.vars.outputs.version }}
+          files: |
+            kde/dist/namaz-vakti-kde-${{ steps.vars.outputs.version }}.plasmoid
+            kde/dist/namaz-vakti-kde-${{ steps.vars.outputs.version }}.zip
+          generate_release_notes: true

@@ -3,6 +3,7 @@
 
 # Dist and build packages
 dist/
+**/dist/
 *.plasmoid
 *.zip
 

@@ -11,11 +11,11 @@
         "Description[en]": "Track prayer times on your KDE Plasma panel and desktop",
         "Icon": "namaz-vakti",
         "Id": "com.local.namazvakti",
-        "License": "GPL",
+        "License": "MIT",
         "Name": "Namaz Vakti KDE",
         "Name[en]": "Namaz Vakti KDE",
         "Version": "1.0.0",
-        "Website": "https://github.com/alicontarli/namazvakti-kde"
+        "Website": "https://github.com/alicontarli/namazvakti"
     },
     "X-Plasma-API-Minimum-Version": "6.0"
 }

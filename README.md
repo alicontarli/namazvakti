@@ -1,238 +1,106 @@
 # Namaz Vakti 🕌
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![GNOME Shell](https://img.shields.io/badge/GNOME%20Shell-45%20--%2050-blue.svg)](https://extensions.gnome.org/)
-[![KDE Plasma](https://img.shields.io/badge/KDE%20Plasma-6.0+-blue.svg)](https://kde.org/plasma-desktop/)
-[![API](https://img.shields.io/badge/API-AlAdhan-brightgreen.svg)](https://aladhan.com/prayer-times-api)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![GNOME Shell](https://img.shields.io/badge/GNOME%20Shell-45%20--%2050-blue.svg)](gnome/)
+[![KDE Plasma](https://img.shields.io/badge/KDE%20Plasma-6.0+-blue.svg)](kde/)
+[![API: AlAdhan](https://img.shields.io/badge/API-AlAdhan-brightgreen.svg)](https://aladhan.com/prayer-times-api)
 
-Linux masaüstü ortamları (**GNOME Shell** ve **KDE Plasma 6**) için modern, hafif ve gizlilik odaklı namaz vakti takip uygulamaları ve eklentileri.
+Modern, lightweight, and privacy-focused Islamic prayer time tracking integrations for Linux desktop environments.
 
-Modern, lightweight, and privacy-friendly Islamic prayer time tracking extensions and applets for Linux desktop environments (**GNOME Shell** and **KDE Plasma 6**).
-
----
-
-## 📌 İçindekiler / Table of Contents
-
-- [Genel Bakış / Overview](#genel-bakış--overview)
-- [Özellikler / Features](#özellikler--features)
-- [Depo Mimarisi ve Dallar / Repository Structure & Branches](#depo-mimarisi-ve-dallar--repository-structure--branches)
-- [Kurulum Kılavuzları / Installation Guides](#kurulum-kılavuzları--installation-guides)
-  - [GNOME Shell Eklentisi / GNOME Extension](#1-gnome-shell-eklentisi--gnome-extension)
-  - [KDE Plasma 6 Eklentisi / KDE Plasma Applet](#2-kde-plasma-6-uygulamacığı-plasmoid--kde-plasma-applet)
-- [Geliştirme ve Test / Development & Testing](#geliştirme-ve-test--development--testing)
-- [Yedek Repolar / Standalone Backups](#yedek-repolar--standalone-backups)
-- [Lisans / License](#lisans--license)
+Namaz Vakti provides native panel integrations for **GNOME Shell** and **KDE Plasma 6**, displaying the next prayer time and countdown directly on your system panel with offline support, precise calculations, and multilingual translations.
 
 ---
 
-## 📖 Genel Bakış / Overview
+## Features
 
-**Namaz Vakti**, Linux kullanıcılarının vakitleri sistem panelinden doğrudan takip edebilmesi için geliştirilmiştir. Hem **GNOME Shell** (JavaScript / GJS) hem de **KDE Plasma 6** (QML / QtQuick / C++ ekosistemi) için yerel (native) olarak optimize edilmiş iki bağımsız eklenti içerir.
-
-**Namaz Vakti** brings native, lightweight prayer time tracking directly to your Linux panel. It provides two fully native implementations: one for **GNOME Shell** (JavaScript / GJS) and one for **KDE Plasma 6** (QML / QtQuick).
-
----
-
-## ✨ Özellikler / Features
-
-- 🕒 **Panel Göstergesi (Panel Indicator):** Bir sonraki vakti ve kalan süreyi temiz bir formatta gösterir (ör. `İkindi · 00:58` veya `00:58`). Dikey panellerde taşmayı önleyen otomatik çok satırlı düzen.
-- 📋 **Etkileşimli Açılır Menü (Interactive Popup):** Günün tüm vakitlerini içeren liste; mevcut vakit özel renk ve ikonla vurgulanır.
-- 💬 **Kapsamlı İpucu (Detailed Tooltip):** Fareyle üzerine gelindiğinde konum, hedef vakit ve kalan süreyi detaylı gösterir.
-- 🌍 **11 Dil Desteği (Multilingual Support):** Sistem dilini otomatik algılar veya anında ayarlanabilir:
-  - Türkçe (Türkçe)
-  - English (Default)
-  - العربية (Arabic)
-  - বাংলা (Bengali)
-  - Español (Spanish)
-  - Français (French)
-  - Deutsch (German)
-  - Русский (Russian)
-  - فارسی (Persian)
-  - اردو (Urdu)
-  - Bahasa Indonesia (Indonesian)
-- ⚙️ **Gelişmiş Hesaplama Yöntemleri (Calculation Methods):**
-  - Diyanet İşleri Başkanlığı (Türkiye)
-  - Muslim World League (MWL)
-  - Umm al-Qura (Makkah)
-  - Islamic Society of North America (ISNA)
-  - Egyptian General Authority of Survey
-  - University of Islamic Sciences, Karachi
-  - Institute of Geophysics, University of Tehran
-  - Shia Ithna-Ashari, Leva Institute, Qum
-  - Gulf Region
-- 🕌 **İkindi Vakti Mezhep Seçimi (Juristic School):** Standart (Şafii, Maliki, Hanbeli) veya Hanefi.
-- ⏱️ **Dakika İnce Ayarı (Minute Adjustments):** Yerel cami imsakiyeleriyle tam uyum için vakit başına -30 ila +30 dakika manuel düzeltme imkanı.
-- 📍 **Konum Seçenekleri (Location Options):** Şehir & Ülke araması (otomatik tamamlama ile) veya Enlem & Boylam koordinatları.
-- 📴 **Çevrimdışı Çalışma & Önbellek (Offline Mode & Cache):** Aylık takvimi AlAdhan API'den indirip yerel olarak saklar; internet kesintisinde kesintisiz çalışır.
-- 🔔 **Masaüstü Bildirimleri (Desktop Notifications):** Vakit girdiğinde veya belirlenen dakika öncesinde sesli/görsel masaüstü bildirimi.
+- 🕒 **System Panel Indicator:** Clean next-prayer indicator and remaining countdown (e.g. `Asr · 00:58` or `00:58`) with vertical panel support.
+- 📋 **Interactive Popup Menu:** Full daily timetable with the active prayer highlighted, local date display, manual refresh, and quick access to settings.
+- 💬 **Detailed Tooltips:** Hover over the indicator to view current location, target prayer, and exact remaining time.
+- 🌍 **11 Supported Languages:** English, Turkish (Türkçe), Arabic (العربية), Bengali (বাংলা), Spanish (Español), French (Français), German (Deutsch), Russian (Русский), Persian (فارسی), Urdu (اردو), and Indonesian (Bahasa Indonesia) with instant switching.
+- ⚙️ **Calculation Methods:** Multiple calculation authorities supported, including Diyanet (Turkey), Muslim World League (MWL), Umm al-Qura (Makkah), ISNA (North America), Egyptian Authority, Karachi, Tehran, Leva Institute (Qum), and Gulf Region.
+- 🕌 **Juristic School:** Standard (Shafi'i, Maliki, Hanbali) or Hanafi school for Asr prayer calculation.
+- ⏱️ **Minute Adjustments:** Fine-tune individual prayer times from -30 to +30 minutes to match local mosque timetables.
+- 📍 **Flexible Location Modes:** Search by City & Country (with auto-completion) or specify custom Latitude & Longitude coordinates.
+- 📴 **Offline Mode & Caching:** Automatically downloads and locally caches monthly prayer tables via the AlAdhan API, remaining fully functional offline.
+- 🔔 **Desktop Notifications:** Audio/visual system notifications at prayer times or custom minutes prior to prayer.
 
 ---
 
-## 🗂️ Depo Mimarisi ve Dallar / Repository Structure & Branches
+## Desktop Implementations
 
-Bu repo, her iki masaüstü ortamının kaynak kodlarını düzenli ve modüler bir monorepo yapısında bir araya getirir:
+Namaz Vakti is organized as a unified monorepo containing two native desktop implementations:
 
-```
+### GNOME Shell Extension
+
+- **Supported Versions:** GNOME Shell 45, 46, 47, 48, 49, and 50
+- **Technology:** Native JavaScript (GJS, ES Modules), Libsoup 3.0, AdwPreferencesWindow (libadwaita), GSettings
+- **Documentation:** [GNOME Extension Guide](gnome/README.md)
+- **Downloads:** Ready-to-install packages available under [GitHub Releases](https://github.com/alicontarli/namazvakti/releases).
+
+### KDE Plasma 6 Applet (Plasmoid)
+
+- **Supported Versions:** KDE Plasma 6.0+ (Qt 6)
+- **Technology:** Native QML / QtQuick, Kirigami, PlasmaComponents3, KConfigXT, SQLite cache via `QtQuick.LocalStorage`
+- **Documentation:** [KDE Plasma Applet Guide](kde/README.md)
+- **Downloads:** Ready-to-install packages available under [GitHub Releases](https://github.com/alicontarli/namazvakti/releases).
+
+---
+
+## Installation
+
+Ready-to-install packages are published on the [GitHub Releases](https://github.com/alicontarli/namazvakti/releases) page.
+
+- For **GNOME Shell**, download the `namaz-vakti-gnome-*.zip` release archive or follow the local installation instructions in [gnome/README.md](gnome/README.md).
+- For **KDE Plasma 6**, download the `namaz-vakti-kde-*.plasmoid` package or follow the local installation instructions in [kde/README.md](kde/README.md).
+
+---
+
+## Repository Structure
+
+```text
 namazvakti/
-├── gnome/                   # GNOME Shell Eklentisi kaynak kodları
-│   ├── extension.js         # Ana GNOME Shell eklenti mantığı
-│   ├── prefs.js             # Ayarlar arayüzü (AdwPreferencesWindow)
-│   ├── metadata.json        # GNOME eklenti meta verileri
-│   ├── schemas/             # GSettings şemaları
-│   ├── src/                 # Yardımcı modüller (hesaplama, önbellek, dil)
-│   ├── po/ & locale/        # Çeviri kaynakları ve derlenmiş kataloglar
-│   ├── compile_translations.sh # Çeviri derleme betiği
-│   └── tests/               # Birim testleri
-│
-├── kde/                     # KDE Plasma 6 Uygulamacığı (Plasmoid)
-│   ├── package/             # Plasmoid paketi
-│   │   ├── metadata.json    # KPlugin Plasma meta verileri
-│   │   └── contents/
-│   │       ├── ui/          # QML arayüz bileşenleri (Kirigami / PlasmaComponents3)
-│   │       ├── code/        # JavaScript iş mantığı ve AlAdhan API istemcisi
-│   │       └── config/      # KConfigXT ayar tanımları
-│   ├── scripts/             # Kurulum, paketleme ve test betikleri
-│   └── tests/               # QML birim testleri
-│
-├── .gitignore               # Birleşik Git yoksayma kuralları
-├── LICENSE                  # MIT Lisansı
-└── README.md                # Ana dokümantasyon
-```
-
-### Git Dalları (Branches)
-
-- **`main`**: Hem GNOME hem de KDE eklentilerini içeren birleşik monorepo ana dalı.
-- **`gnome`**: Sadece GNOME Shell eklentisini kök dizinde barındıran bağımsız dal (`namazvakti-gnome` ile birebir uyumlu).
-- **`kde`**: Sadece KDE Plasma eklentisini kök dizinde barındıran bağımsız dal (`namazvakti-kde` ile birebir uyumlu).
-
----
-
-## 🚀 Kurulum Kılavuzları / Installation Guides
-
-### 1. GNOME Shell Eklentisi / GNOME Extension
-
-#### Gereksinimler:
-- GNOME Shell 45, 46, 47, 48, 49 veya 50
-- `glib2` (`glib-compile-schemas`)
-- `gettext` (`msgfmt`)
-
-#### Adım Adım Kurulum:
-
-```bash
-# 1. Depoyu klonlayın veya dizine gidin
-cd gnome
-
-# 2. Çeviri dosyalarını derleyin
-./compile_translations.sh
-
-# 3. Ayar şemasını derleyin
-glib-compile-schemas schemas/
-
-# 4. Eklenti dizinine kopyalayın
-mkdir -p ~/.local/share/gnome-shell/extensions/namaz-vakti-gnome@local
-cp -r extension.js prefs.js metadata.json stylesheet.css schemas src locale ~/.local/share/gnome-shell/extensions/namaz-vakti-gnome@local/
-
-# 5. GNOME Shell'i yeniden başlatın / oturumu yenileyin:
-#    - Wayland kullanıyorsanız: Oturumu kapatıp (Log out) tekrar açın.
-#    - X11 kullanıyorsanız: Alt + F2 tuşlarına basın, 'r' yazıp Enter'a basın.
-
-# 6. Eklentiyi etkinleştirin
-gnome-extensions enable namaz-vakti-gnome@local
-```
-
-#### Tercihler / Ayarlar:
-Ayarlar penceresini açmak için:
-```bash
-gnome-extensions prefs namaz-vakti-gnome@local
-```
-*(Veya GNOME Uzantılar / Extension Manager uygulamasından ayarlar simgesine tıklayın).*
-
----
-
-### 2. KDE Plasma 6 Uygulamacığı (Plasmoid) / KDE Plasma Applet
-
-#### Gereksinimler:
-- KDE Plasma 6 (Plasma 6.0+)
-- Qt 6
-- `kpackagetool6`
-
-#### Adım Adım Kurulum:
-
-```bash
-# 1. KDE dizinine gidin
-cd kde
-
-# 2. Yerel kurulum betiğini çalıştırın
-./scripts/install-local.sh
-```
-
-#### Panele Ekleme:
-1. Plasma panelinize sağ tıklayın ve **Gereç Ekle... (Add Widgets...)** seçeneğini seçin.
-2. Arama çubuğuna **Namaz Vakti KDE** yazın.
-3. Uygulamacığı sürükleyip panelinize veya masaüstünüze bırakın.
-
-#### Kaldırma:
-```bash
-cd kde
-./scripts/uninstall-local.sh
+├── gnome/          # GNOME Shell extension implementation & documentation
+│   ├── src/        # Core business logic (schedule, formatter, cache, locales)
+│   ├── schemas/    # GSettings schemas
+│   ├── po/         # Translation source files (gettext)
+│   ├── scripts/    # Test and packaging scripts
+│   └── README.md   # GNOME-specific documentation
+├── kde/            # KDE Plasma 6 applet implementation & documentation
+│   ├── package/    # Plasmoid source (QML components, JS modules, icons)
+│   ├── scripts/    # Local install, test, and packaging scripts
+│   ├── tests/      # QML test suite
+│   └── README.md   # KDE-specific documentation
+├── .github/        # GitHub Actions CI & release workflows
+├── LICENSE         # MIT License
+└── README.md       # Project landing page
 ```
 
 ---
 
-## 🛠️ Geliştirme ve Test / Development & Testing
+## Development & Testing
 
-### GNOME Eklentisi:
-- **Çevirileri Derleme:**
-  ```bash
-  cd gnome && ./compile_translations.sh
-  ```
-- **Testleri Çalıştırma:**
-  ```bash
-  cd gnome && ./scripts/test.sh
-  ```
-- **Logları İnceleme:**
-  ```bash
-  journalctl -f -o cat /usr/bin/gnome-shell | grep -i namaz
-  ```
-- **Paketleme (`.zip`):**
-  ```bash
-  cd gnome
-  python3 -c "
-  import zipfile, os
-  files = ['extension.js', 'prefs.js', 'metadata.json', 'stylesheet.css', 'schemas/org.gnome.shell.extensions.namaz-vakti-gnome.gschema.xml', 'schemas/gschemas.compiled']
-  with zipfile.ZipFile('dist/namaz-vakti-gnome.zip', 'w', zipfile.ZIP_DEFLATED) as z:
-      for f in files: z.write(f)
-      for r, d, fls in os.walk('src'):
-          for f in fls: z.write(os.path.join(r, f))
-      for r, d, fls in os.walk('locale'):
-          for f in fls: z.write(os.path.join(r, f))
-  "
-  ```
+Each platform implementation provides its own standalone test suite and packaging scripts:
 
-### KDE Plasma Eklentisi:
-- **Testleri Çalıştırma:**
-  ```bash
-  cd kde && ./scripts/test.sh
-  ```
-- **Logları İnceleme:**
-  ```bash
-  journalctl --user -f | grep -i NamazVaktiKDE
-  ```
-- **Paketleme (`.plasmoid` & `.zip`):**
-  ```bash
-  cd kde && ./scripts/package.sh
-  ```
+- **GNOME Shell:** Run tests with `./gnome/scripts/test.sh` and build packages with `./gnome/scripts/package.sh`.
+- **KDE Plasma:** Run tests with `./kde/scripts/test.sh` and build packages with `./kde/scripts/package.sh`.
+
+See the platform-specific documentation ([GNOME Guide](gnome/README.md) | [KDE Guide](kde/README.md)) for prerequisites and detailed instructions.
 
 ---
 
-## 💾 Yedek Repolar / Standalone Backups
+## Releases & Versioning
 
-Bu monorepo projenin ana merkezidir. Ancak her iki masaüstü ortamının bağımsız geçmişi ve ayrı depoları yedek olarak korunmaktadır:
-- 🔵 **GNOME Shell:** [alicontarli/namazvakti-gnome](https://github.com/alicontarli/namazvakti-gnome)
-- 🟢 **KDE Plasma 6:** [alicontarli/namazvakti-kde](https://github.com/alicontarli/namazvakti-kde)
+Releases follow independent platform tags:
+
+- GNOME tags: `gnome-vX.Y.Z` (e.g. `gnome-v1.0.0`)
+- KDE tags: `kde-vX.Y.Z` (e.g. `kde-v1.0.0`)
+
+Each release builds and publishes platform-specific distributables:
+- GNOME: `namaz-vakti-gnome-X.Y.Z.zip`
+- KDE: `namaz-vakti-kde-X.Y.Z.plasmoid`, `namaz-vakti-kde-X.Y.Z.zip`
 
 ---
 
-## 📄 Lisans / License
+## License
 
-Bu proje [MIT Lisansı](LICENSE) kapsamında lisanslanmıştır. Detaylar için `LICENSE` dosyasına bakınız.
+This project is licensed under the [MIT License](LICENSE).

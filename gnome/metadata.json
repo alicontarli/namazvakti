@@ -1,8 +1,8 @@
 {
   "uuid": "namaz-vakti-gnome@local",
   "name": "namazvakti-gnome",
-  "description": "GNOME Shell için namaz vakti ve kalan süre göstergesi. AlAdhan API ile çalışır.",
-  "url": "https://github.com/alicontarli/namazvakti-gnome",
+  "description": "Prayer time and countdown indicator for the GNOME Shell status area. Powered by AlAdhan API.",
+  "url": "https://github.com/alicontarli/namazvakti",
   "shell-version": [
     "45",
     "46",
@@ -11,6 +11,7 @@
     "49",
     "50"
   ],
+  "version": 1,
   "settings-schema": "org.gnome.shell.extensions.namaz-vakti-gnome",
   "gettext-domain": "namaz-vakti-gnome"
 }

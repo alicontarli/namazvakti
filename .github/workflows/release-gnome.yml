@@ -1,0 +1,45 @@
+name: Release GNOME Extension
+
+on:
+  push:
+    tags:
+      - 'gnome-v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build & Publish GNOME Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Install gettext
+        run: sudo apt-get update && sudo apt-get install -y gettext
+
+      - name: Extract version
+        id: vars
+        run: |
+          TAG="${GITHUB_REF#refs/tags/}"
+          VERSION="${TAG#gnome-v}"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Build GNOME package
+        run: |
+          VERSION="${{ steps.vars.outputs.version }}" ./gnome/scripts/package.sh
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Namaz Vakti GNOME v${{ steps.vars.outputs.version }}
+          files: |
+            gnome/dist/namaz-vakti-gnome-${{ steps.vars.outputs.version }}.zip
+            gnome/dist/namaz-vakti-gnome.zip
+          generate_release_notes: true

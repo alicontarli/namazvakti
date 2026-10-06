@@ -88,4 +88,4 @@ journalctl --user -b | grep -i NamazVaktiKDE
 
 ## Lisans
 
-Bu proje GPL lisansı altında korunmaktadır.
+Bu proje [MIT Lisansı](../LICENSE) kapsamında lisanslanmıştır.

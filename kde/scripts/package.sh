@@ -19,9 +19,23 @@ else
 fi
 
 echo "Running tests..."
-./scripts/test.sh
+RUNNER=""
+for path in "/usr/lib/qt6/bin/qmltestrunner" "/usr/bin/qmltestrunner" "/usr/bin/qml6testrunner"; do
+    if [ -x "$path" ]; then
+        RUNNER="$path"
+        break
+    fi
+done
 
-VERSION=$(python3 -c "import json; print(json.load(open('package/metadata.json'))['KPlugin']['Version'])")
+if [ -n "$RUNNER" ]; then
+    ./scripts/test.sh
+else
+    echo "qmltestrunner not found, skipping tests during packaging."
+fi
+
+if [ -z "$VERSION" ]; then
+    VERSION=$(python3 -c "import json; print(json.load(open('package/metadata.json'))['KPlugin']['Version'])")
+fi
 echo "Packaging version: $VERSION"
 
 mkdir -p dist
@@ -31,11 +45,11 @@ cd package
 python3 -c "import zipfile, os; zipf = zipfile.ZipFile('../dist/namaz-vakti-kde-${VERSION}.plasmoid', 'w', zipfile.ZIP_DEFLATED); [zipf.write(os.path.join(r, f), os.path.relpath(os.path.join(r, f), '.')) for r, d, files in os.walk('.') for f in files]"
 cd ..
 cp "dist/namaz-vakti-kde-${VERSION}.plasmoid" "dist/namaz-vakti-kde-${VERSION}.zip"
-rsvg-convert -w 512 -h 512 package/contents/icons/namaz-vakti.svg -o dist/logo.png
-cp dist/logo.png ./logo.png
+if command -v rsvg-convert >/dev/null 2>&1; then
+    rsvg-convert -w 512 -h 512 package/contents/icons/namaz-vakti.svg -o dist/logo.png
+    cp dist/logo.png ./logo.png
+fi
 
 echo "Package created successfully at:"
 echo "  dist/namaz-vakti-kde-${VERSION}.plasmoid"
 echo "  dist/namaz-vakti-kde-${VERSION}.zip"
-echo "  dist/logo.png"
-echo "  logo.png"
