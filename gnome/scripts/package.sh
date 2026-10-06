@@ -15,16 +15,16 @@ if [ -z "$VERSION" ]; then
         VERSION="1.0.0"
     fi
 fi
-
+export VERSION
 echo "Packaging GNOME extension version: $VERSION"
 
 mkdir -p dist
 rm -f dist/*
 
 python3 -c "
-import zipfile, os
+import os, zipfile
 
-version = '${VERSION}'
+version = os.environ.get('VERSION', '1.0.0')
 zip_filename = f'dist/namaz-vakti-gnome-{version}.zip'
 
 files_to_zip = [
@@ -41,12 +41,14 @@ with zipfile.ZipFile(zip_filename, 'w', zipfile.ZIP_DEFLATED) as zipf:
             zipf.write(f, f)
         else:
             raise FileNotFoundError(f'Missing required file: {f}')
-    for root, dirs, files in os.walk('src'):
-        for file in files:
+    for root, dirs, files in sorted(os.walk('src')):
+        for file in sorted(files):
+            if file.startswith('.') or file.endswith('~') or file.endswith('.swp'):
+                continue
             p = os.path.join(root, file)
             zipf.write(p, p)
-    for root, dirs, files in os.walk('locale'):
-        for file in files:
+    for root, dirs, files in sorted(os.walk('locale')):
+        for file in sorted(files):
             if file.endswith('.mo'):
                 p = os.path.join(root, file)
                 zipf.write(p, p)

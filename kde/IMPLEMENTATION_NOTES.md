@@ -42,7 +42,7 @@ Hafif çalışmayı sağlamak ve CPU kaynak tüketimini en aza indirmek için s�
 ## Testler ve Doğrulama
 
 ### Otomatik Testler
-`tests/tst_namazvakti.qml` dosyası altında `qmltestrunner` ile çalıştırılan 24 test senaryosu bulunmaktadır. Testler şunları doğrular:
+`tests/tst_namazvakti.qml` dosyası altında `qmltestrunner` ile çalıştırılan 28 test senaryosu bulunmaktadır. Testler şunları doğrular:
 * İmsak öncesi/sonrası, gün içi vakit geçişleri ve Yatsı sonrası yarının İmsak vakti hesabı.
 * Ay sonu, yıl sonu (31 Aralık - 1 Ocak) geçişleri.
 * 24 saat ve 12 saat biçimlerine göre duration ve time formatlama.
@@ -50,6 +50,7 @@ Hafif çalışmayı sağlamak ve CPU kaynak tüketimini en aza indirmek için s�
 * Manuel düzeltmeler ve gece yarısı taşmaları.
 * Fingerprint eşleşmesi ve cache invalidation.
 * RTL dil tespiti ve çoklu dilde çeviri fallback'leri.
+* Konum önayarları, anlık arama ve en yakın eşleşme otomatik tamamlama (autocomplete) filtrelemesi.
 
 ### Görsel ve Panel Doğrulaması
 Aşağıdaki form factor ve senaryolar hem `plasmoidviewer` hem de yerel panel kurulumu üzerinden doğrulanmıştır:

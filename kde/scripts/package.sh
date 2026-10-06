@@ -10,9 +10,27 @@ if [ ! -f "package/metadata.json" ]; then
     exit 1
 fi
 
-LINTER="/usr/lib/qt6/bin/qmllint"
-if [ -x "$LINTER" ]; then
-    echo "Running qmllint..."
+LINTER=""
+if command -v qmllint >/dev/null 2>&1; then
+    LINTER="$(command -v qmllint)"
+elif command -v qmllint6 >/dev/null 2>&1; then
+    LINTER="$(command -v qmllint6)"
+else
+    for path in \
+        "/usr/lib/qt6/bin/qmllint" \
+        "/usr/bin/qmllint" \
+        "/usr/bin/qmllint6" \
+        /usr/lib/*-linux-gnu/qt6/bin/qmllint
+    do
+        if [ -x "$path" ]; then
+            LINTER="$path"
+            break
+        fi
+    done
+fi
+
+if [ -n "$LINTER" ]; then
+    echo "Running qmllint with: $LINTER..."
     find package/contents/ui/ -name "*.qml" -exec "$LINTER" {} + || echo "qmllint warning (non-fatal)"
 else
     echo "qmllint not found, skipping linting."
@@ -20,12 +38,23 @@ fi
 
 echo "Running tests..."
 RUNNER=""
-for path in "/usr/lib/qt6/bin/qmltestrunner" "/usr/bin/qmltestrunner" "/usr/bin/qml6testrunner"; do
-    if [ -x "$path" ]; then
-        RUNNER="$path"
-        break
-    fi
-done
+if command -v qmltestrunner >/dev/null 2>&1; then
+    RUNNER="$(command -v qmltestrunner)"
+elif command -v qml6testrunner >/dev/null 2>&1; then
+    RUNNER="$(command -v qml6testrunner)"
+else
+    for path in \
+        "/usr/lib/qt6/bin/qmltestrunner" \
+        "/usr/bin/qmltestrunner" \
+        "/usr/bin/qml6testrunner" \
+        /usr/lib/*-linux-gnu/qt6/bin/qmltestrunner
+    do
+        if [ -x "$path" ]; then
+            RUNNER="$path"
+            break
+        fi
+    done
+fi
 
 if [ -n "$RUNNER" ]; then
     ./scripts/test.sh
@@ -36,14 +65,36 @@ fi
 if [ -z "$VERSION" ]; then
     VERSION=$(python3 -c "import json; print(json.load(open('package/metadata.json'))['KPlugin']['Version'])")
 fi
+export VERSION
 echo "Packaging version: $VERSION"
 
 mkdir -p dist
 rm -f dist/*
 
-cd package
-python3 -c "import zipfile, os; zipf = zipfile.ZipFile('../dist/namaz-vakti-kde-${VERSION}.plasmoid', 'w', zipfile.ZIP_DEFLATED); [zipf.write(os.path.join(r, f), os.path.relpath(os.path.join(r, f), '.')) for r, d, files in os.walk('.') for f in files]"
-cd ..
+(
+    cd package
+    python3 -c "
+import json, os, zipfile
+
+version = os.environ.get('VERSION', '1.0.0')
+plasmoid_path = f'../dist/namaz-vakti-kde-{version}.plasmoid'
+
+with zipfile.ZipFile(plasmoid_path, 'w', zipfile.ZIP_DEFLATED) as zipf:
+    for root, dirs, files in os.walk('.'):
+        for f in sorted(files):
+            if f.startswith('.') or f.endswith('~') or f.endswith('.swp'):
+                continue
+            rel_path = os.path.relpath(os.path.join(root, f), '.')
+            if rel_path == 'metadata.json':
+                with open('metadata.json', 'r', encoding='utf-8') as mf:
+                    data = json.load(mf)
+                data['KPlugin']['Version'] = version
+                zipf.writestr('metadata.json', json.dumps(data, indent=4) + '\n')
+            else:
+                zipf.write(os.path.join(root, f), rel_path)
+"
+)
+
 cp "dist/namaz-vakti-kde-${VERSION}.plasmoid" "dist/namaz-vakti-kde-${VERSION}.zip"
 if command -v rsvg-convert >/dev/null 2>&1; then
     rsvg-convert -w 512 -h 512 package/contents/icons/namaz-vakti.svg -o dist/logo.png

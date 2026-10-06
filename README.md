@@ -101,6 +101,12 @@ Each release builds and publishes platform-specific distributables:
 
 ---
 
+## Contributing
+
+Contributions, bug reports, and translation improvements are welcome! Please feel free to open an issue or submit a pull request on [GitHub](https://github.com/alicontarli/namazvakti).
+
+---
+
 ## License
 
 This project is licensed under the [MIT License](LICENSE).

@@ -44,7 +44,12 @@ jobs:
           python-version: '3.x'
 
       - name: Install dependencies
-        run: sudo apt-get update && sudo apt-get install -y librsvg2-bin
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin qt6-declarative-dev qml6-module-qttest qml6-module-qtquick-localstorage
+
+      - name: Run KDE tests
+        run: ./kde/scripts/test.sh
 
       - name: Verify KDE package build
         run: ./kde/scripts/package.sh
