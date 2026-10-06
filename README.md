@@ -186,6 +186,10 @@ cd kde
   ```bash
   cd gnome && ./compile_translations.sh
   ```
+- **Testleri Çalıştırma:**
+  ```bash
+  cd gnome && ./scripts/test.sh
+  ```
 - **Logları İnceleme:**
   ```bash
   journalctl -f -o cat /usr/bin/gnome-shell | grep -i namaz

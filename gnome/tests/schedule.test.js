@@ -154,5 +154,9 @@ try {
     runTests();
 } catch (e) {
     console.error(e);
-    imports.system.exit(1);
+    if (typeof imports !== 'undefined' && imports?.system?.exit) {
+        imports.system.exit(1);
+    } else if (typeof process !== 'undefined' && process?.exit) {
+        process.exit(1);
+    }
 }
