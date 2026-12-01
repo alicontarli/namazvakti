@@ -11,7 +11,7 @@ Bu belgede **Namaz Vakti Gnome** eklentisinin teknik mimarisi, geliştirme aşam
 *   **ES Modules (ESM):** GNOME 45+ ile gelen yeni Javascript ESM mimarisi (`import`/`export`) esas alınmıştır. Eski `imports.*` tarzı API'ler kullanılmamıştır.
 *   **Libsoup 3.0:** Ağ isteklerinde GNOME 45+ standardı olan `libsoup3` asenkron çağrıları tercih edilmiştir. GJS üzerinde `Soup.Session` asenkron bir `Promise` yapısı ile sarılarak arayüzün kilitlenmesi engellenmiştir.
 *   **AlAdhan API:** Konum bazlı (şehir/ülke veya koordinat) aylık takvim verisi çekilmektedir. Aylık takvim kullanımı ağ trafiğini minimize etmekte ve çevrimdışı kullanımda yüksek güvenilirlik sunmaktadır.
-*   **Yerel Önbellek (Cache):** AlAdhan'dan dönen aylık veriler `~/.cache/namazvaktignome` altında JSON dosyası olarak saklanır. Önbellekteki veriler konum, hesaplama yöntemi ve mezhep ayarlarıyla eşleşmiyorsa otomatik olarak geçersiz kılınır ve yeni istek atılır. Ağ hatası oluşması durumunda, ayarlar değişmediği sürece mevcut önbellek korunur.
+*   **Yerel Önbellek (Cache):** AlAdhan'dan dönen aylık veriler `~/.cache/namaz-vakti-gnome` altında JSON dosyası olarak saklanır. Önbellekteki veriler konum, hesaplama yöntemi ve mezhep ayarlarıyla eşleşmiyorsa otomatik olarak geçersiz kılınır ve yeni istek atılır. Ağ hatası oluşması durumunda, ayarlar değişmediği sürece mevcut önbellek korunur.
 
 ## Test Edilen Senaryolar
 Aşağıdaki senaryolar `tests/schedule.test.js` altında başarıyla test edilmiştir:
