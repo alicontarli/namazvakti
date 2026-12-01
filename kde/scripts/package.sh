@@ -10,24 +10,32 @@ if [ ! -f "package/metadata.json" ]; then
     exit 1
 fi
 
-LINTER=""
-if command -v qmllint >/dev/null 2>&1; then
-    LINTER="$(command -v qmllint)"
-elif command -v qmllint6 >/dev/null 2>&1; then
-    LINTER="$(command -v qmllint6)"
-else
+find_qt6_tool() {
+    local tool="$1"
+    shift
+
     for path in \
-        "/usr/lib/qt6/bin/qmllint" \
-        "/usr/bin/qmllint" \
-        "/usr/bin/qmllint6" \
-        /usr/lib/*-linux-gnu/qt6/bin/qmllint
+        "/usr/lib/qt6/bin/$tool" \
+        "/usr/lib64/qt6/bin/$tool" \
+        /usr/lib/*-linux-gnu/qt6/bin/"$tool"
     do
         if [ -x "$path" ]; then
-            LINTER="$path"
-            break
+            echo "$path"
+            return 0
         fi
     done
-fi
+
+    for cmd in "$@" "$tool"; do
+        if command -v "$cmd" >/dev/null 2>&1; then
+            command -v "$cmd"
+            return 0
+        fi
+    done
+
+    return 1
+}
+
+LINTER="$(find_qt6_tool qmllint qmllint6 qmllint-qt6 || true)"
 
 if [ -n "$LINTER" ]; then
     echo "Running qmllint with: $LINTER..."
@@ -37,26 +45,7 @@ else
 fi
 
 echo "Running tests..."
-RUNNER=""
-if command -v qmltestrunner >/dev/null 2>&1; then
-    RUNNER="$(command -v qmltestrunner)"
-elif command -v qml6testrunner >/dev/null 2>&1; then
-    RUNNER="$(command -v qml6testrunner)"
-else
-    for path in \
-        "/usr/lib/qt6/bin/qmltestrunner" \
-        "/usr/bin/qmltestrunner" \
-        "/usr/bin/qml6testrunner" \
-        /usr/lib/*-linux-gnu/qt6/bin/qmltestrunner
-    do
-        if [ -x "$path" ]; then
-            RUNNER="$path"
-            break
-        fi
-    done
-fi
-
-if [ -n "$RUNNER" ]; then
+if find_qt6_tool qmltestrunner qml6testrunner qmltestrunner6 qmltestrunner-qt6 >/dev/null; then
     ./scripts/test.sh
 else
     echo "qmltestrunner not found, skipping tests during packaging."

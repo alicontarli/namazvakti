@@ -6,24 +6,29 @@ cd "$CDW"
 
 export QT_QPA_PLATFORM="${QT_QPA_PLATFORM:-offscreen}"
 
-RUNNER=""
-if command -v qmltestrunner >/dev/null 2>&1; then
-    RUNNER="$(command -v qmltestrunner)"
-elif command -v qml6testrunner >/dev/null 2>&1; then
-    RUNNER="$(command -v qml6testrunner)"
-else
+find_qt6_runner() {
     for path in \
         "/usr/lib/qt6/bin/qmltestrunner" \
-        "/usr/bin/qmltestrunner" \
-        "/usr/bin/qml6testrunner" \
+        "/usr/lib64/qt6/bin/qmltestrunner" \
         /usr/lib/*-linux-gnu/qt6/bin/qmltestrunner
     do
         if [ -x "$path" ]; then
-            RUNNER="$path"
-            break
+            echo "$path"
+            return 0
         fi
     done
-fi
+
+    for cmd in qml6testrunner qmltestrunner6 qmltestrunner-qt6 qmltestrunner; do
+        if command -v "$cmd" >/dev/null 2>&1; then
+            command -v "$cmd"
+            return 0
+        fi
+    done
+
+    return 1
+}
+
+RUNNER="$(find_qt6_runner || true)"
 
 if [ -z "$RUNNER" ]; then
     echo "Error: qmltestrunner not found!"
